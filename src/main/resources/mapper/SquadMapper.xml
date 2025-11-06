@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bdqn.mapper.SquadMapper">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="com.bdqn.domain.po.Squad">
+        <id column="Id" property="Id" />
+        <result column="name" property="name" />
+        <result column="num" property="num" />
+        <result column="integral" property="integral" />
+        <result column="slogan" property="slogan" />
+    </resultMap>
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        Id, name, num, integral, slogan
+    </sql>
+    <select id="queryByName" resultType="com.bdqn.domain.vo.SquadUserVo">
+        select
+        s.Id,
+        s.name,
+        s.num,
+        s.integral,
+        s.slogan,
+        u.Id as userId,
+        u.nick_name,
+        u.Gender,
+        u.Age,
+        u.Squad_id
+        from
+        squad s
+        left join user u on s.Id = u.Squad_id
+        <where>
+            <if test="name != null">
+                and s.name like concat('%',#{name},'%')
+            </if>
+        </where>
+        order by s.Id desc
+    </select>
+
+    <select id="queryMembersBySquadId" resultType="com.bdqn.domain.vo.SquadUserVo">
+        select
+        s.Id,
+        s.name,
+        s.num,
+        s.integral,
+        s.slogan,
+        u.Id as userId,
+        u.nick_name,
+        u.Gender,
+        u.Age,
+        u.Squad_id
+        from
+        squad s
+        left join user u on s.Id = u.Squad_id
+        where s.Id = #{squadId}
+        order by u.Id desc
+    </select>
+
+</mapper>

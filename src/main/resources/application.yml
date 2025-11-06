@@ -1,0 +1,48 @@
+# 数据库连接配置
+spring:
+  datasource:
+    # 数据库连接地址，包括字符编码、自动重连、时区等参数设置
+    url: jdbc:mysql://127.0.0.1:3306/league?useUnicode=true&characterEncoding=UTF-8&autoReconnect=true&serverTimezone=Asia/Shanghai&rewriteBatchedStatements=true
+    # 数据库驱动类名
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    # 数据库用户名
+    username: root
+    # 数据库密码
+    password: chenzhuo2005.
+
+# 日志配置
+logging:
+  pattern:
+    console: '%d{HH:mm:ss.SSS} %clr(%-5level) ---  [%-15thread] %cyan(%-50logger{50}):%msg%n'
+  level:
+    # Spring事务管理日志
+    org.springframework.jdbc.support.JdbcTransactionManager: debug
+    # 设置 com.bdqn 包下的日志级别为 debug
+    com.bdqn: debug
+    # MyBatis-Plus核心包日志
+    com.baomidou.mybatisplus.core: debug
+
+# MyBatis-Plus 配置
+mybatis-plus:
+  # Mapper XML 文件位置
+  mapper-locations: classpath*:/mapper/**/*.xml
+  # 别名包扫描路径，简化全限定类名的使用
+  type-aliases-package: com.bdqn.domain.po
+  # MyBatis 原生配置
+  configuration:
+    # 开启下划线到驼峰命名的自动转换
+    map-underscore-to-camel-case: true
+    # 默认枚举类型处理器
+    default-enum-type-handler: com.baomidou.mybatisplus.core.handlers.MybatisEnumTypeHandler
+  # 全局配置
+  global-config:
+    db-config:
+      # 主键生成策略：自动增长
+      id-type: AUTO
+      # 是否使用下划线命名表名
+      table-underline: true
+      # 设置表名前缀
+      table-prefix:
+    # 禁用启动时的Banner输出
+    banner: false
+
